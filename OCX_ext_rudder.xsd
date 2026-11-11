@@ -3,12 +3,12 @@
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning"
 		xmlns:unitsml="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18"
-		xmlns:ocxRU="https://3docx.org/fileadmin/ocx_schema/extension/rudder/V120/OCX_ext_rudder.xsd"
-		xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V286_fix//OCX_Schema.xsd"
-		targetNamespace="https://3docx.org/fileadmin/ocx_schema/extension/rudder/V120/OCX_ext_rudder.xsd"
+		xmlns:ocxRU="https://3docx.org/fileadmin/ocx_schema/extension/rudder/V200/OCX_ext_rudder.xsd"
+		xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd"
+		targetNamespace="https://3docx.org/fileadmin/ocx_schema/extension/rudder/V200/OCX_ext_rudder.xsd"
 		elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.0">
 	<!-- Import the OCX published schema -->
-	<xs:import namespace="https://3docx.org/fileadmin//ocx_schema//V286_fix//OCX_Schema.xsd" schemaLocation="https://3docx.org/fileadmin//ocx_schema//V286_fix//OCX_Schema.xsd"/>
+	<xs:import namespace="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd" schemaLocation="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd"/>
 	<xs:import namespace="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18" schemaLocation="https://3docx.org/fileadmin//ocx_schema/unitsml/unitsmlSchema_lite-0.9.18.xsd"/>
 	<!--	Copyright 2023 Open Class 3D Exchange (OCX) Consortium (https://3docx.org)
 			Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
@@ -36,7 +36,7 @@
 			<xs:element ref="ocx:DesignView"/>
 			<xs:element ref="unitsml:UnitsML"/>
 		</xs:choice>
-		<xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="1.2.0">
+		<xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="2.0.0">
 			<xs:annotation>
 				<xs:documentation>Current XML schema version (Format - x.y.z) x : Incremented for backward incompatible changes ( Ex - Adding a required attribute, etc.) y : Major backward compatible changes [ Ex - Adding a new node ,fixing major CRs,etc..] z : Minor backward compatible changes (Ex - adding an optional attribute, etc).</xs:documentation>
 			</xs:annotation>
@@ -200,7 +200,7 @@
 		<xs:complexContent>
 			<xs:extension base="ocxRU:RudderPart_T">
 				<xs:sequence>
-					<xs:element ref="ocx:Length"/>
+					<xs:element ref="ocxRU:Length"/>
 					<xs:element ref="ocxRU:OuterDiameter"/>
 					<xs:element ref="ocxRU:InnerDiameter"/>
 					<xs:element ref="ocx:Thickness"/>
@@ -222,7 +222,7 @@
 				<xs:sequence>
 					<xs:element ref="ocxRU:OuterDiameter"/>
 					<xs:element ref="ocxRU:InnerDiameter"/>
-					<xs:element ref="ocx:Length"/>
+					<xs:element ref="ocxRU:Length"/>
 					<xs:element ref="ocx:Thickness"/>
 					<xs:element ref="ocxRU:BushAllowableSurfacePressure"/>
 				</xs:sequence>
@@ -244,9 +244,9 @@
 		<xs:complexContent>
 			<xs:extension base="ocx:DescriptionBase_T">
 				<xs:choice maxOccurs="3">
-					<xs:element ref="ocx:XGrid"/>
-					<xs:element ref="ocx:YGrid"/>
-					<xs:element ref="ocx:ZGrid"/>
+					<xs:element ref="ocx:XRefPlanes"/>
+					<xs:element ref="ocx:YRefPlanes"/>
+					<xs:element ref="ocx:ZRefPlanes"/>
 				</xs:choice>
 			</xs:extension>
 		</xs:complexContent>
@@ -289,6 +289,11 @@
 	<xs:element name="MaxServiceSpeedAstern" type="ocx:Quantity_T">
 		<xs:annotation>
 			<xs:documentation>Maximum service speed astern.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="Length" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The length of the rudder part.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="OuterDiameter" type="ocx:Quantity_T">
@@ -370,7 +375,7 @@
 			<xs:documentation>Type definition of the Charpy V test data</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:Material_T"/>
+			<xs:extension base="ocx:Steel_T"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="CharpyVData" type="ocxRU:CharpyVData_T">
@@ -383,7 +388,7 @@
 			<xs:documentation>Type definition of the forged material data</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:Material_T"/>
+			<xs:extension base="ocx:Steel_T"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="ForgedMaterial" type="ocxRU:ForgedMaterial_T">
@@ -396,7 +401,7 @@
 			<xs:documentation>Type definition of the Charpy V test data.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:Material_T"/>
+			<xs:extension base="ocx:Steel_T"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="CastedMaterial" type="ocxRU:CastedMaterial_T">

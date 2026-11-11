@@ -1,4 +1,4 @@
-__version__ = "1.2.0"
+__version__ = "2.0.0"
 #  Copyright (c) 2023. OCX Consortium https://3docx.org. See the LICENSE
 
 import os

@@ -1,6 +1,14 @@
 # ocx-extension-rudder: Changelog
 
-## Unreleased
+## 2.0.0 - 2026-11-11
+### Changed (breaking)
+ - Import the OCX schema 3.2.0 (``V320``) instead of 2.8.6 (``V286_fix``).
+ - New ``ocxRU`` target namespace (``V200``) and ``schemaVersion`` 2.0.0.
+ - ``ForgedMaterial_T``, ``CastedMaterial_T`` and ``CharpyVData_T`` extend ``ocx:Steel_T`` (``ocx:Material_T`` was removed in OCX 3.x).
+ - ``RudderCoordinateSystem_T`` uses ``ocx:XRefPlanes``/``YRefPlanes``/``ZRefPlanes`` (``ocx:XGrid``/``YGrid``/``ZGrid`` were removed in OCX 3.x).
+ - ``Liner`` and ``Bush`` use the new ``ocxRU:Length`` element (``ocx:Length`` was removed in OCX 3.x).
+### Added
+ - Test that compiles the schema (XSD 1.0 and 1.1) against the imported OCX schema.
 ### Fixed
  - ``ocxRU:ForgedMaterial`` now uses ``ForgedMaterial_T`` instead of ``CastedMaterial_T``.
  - Align version strings, schema namespace (``V120``) and ``schemaVersion`` with the 1.2.0 release.

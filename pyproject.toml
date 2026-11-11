@@ -1,6 +1,6 @@
 [project]
 name = "ocx-rudder"
-version = "1.2.0"
+version = "2.0.0"
 description = "Python data-bindings for the OCX rudder extension schema."
 authors = [{ name = "ocastrup", email = "ole.christain.astrup@dnv.com" }]
 readme = "README.md"
@@ -20,6 +20,7 @@ dev = [
     "pytest>=8",
     "ruff>=0.6",
     "tbump>=6.11",
+    "xmlschema>=4.3.2",
 ]
 
 [build-system]
@@ -34,7 +35,7 @@ module-root = ""
 github_url = "https://github.com/OCXStandard/ocx-extension-rudder"
 
 [tool.tbump.version]
-current = "1.2.0"
+current = "2.0.0"
 
 regex = '''
   (?P<major>\d+)

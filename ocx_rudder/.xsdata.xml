@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Config xmlns="http://pypi.org/project/xsdata" version="26.10">
   <Output maxLineLength="79" genericCollections="false">
-    <Package>ocx_rudder.ocx_rudder_120</Package>
+    <Package>ocx_rudder.ocx_rudder_200</Package>
     <Format repr="true" eq="true" order="false" unsafeHash="false" frozen="false" slots="false">dataclasses</Format>
     <Structure>filenames</Structure>
     <DocstringStyle>Google</DocstringStyle>
