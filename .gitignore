@@ -11,3 +11,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+
+# Local example models and generated validation reports
+example-models/
+*.validation.json

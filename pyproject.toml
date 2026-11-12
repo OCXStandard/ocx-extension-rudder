@@ -9,7 +9,12 @@ requires-python = ">=3.10"
 dependencies = [
     "xsdata[cli,lxml]>=23.6",
     "packaging>=23.1",
+    "typer>=0.29.1",
+    "xmlschema>=4.3.2",
 ]
+
+[project.scripts]
+ocx-rudder = "ocx_rudder.cli:app"
 
 [project.urls]
 "Homepage" = "https://github.com/OCXStandard/ocx-extension-rudder"
@@ -20,7 +25,6 @@ dev = [
     "pytest>=8",
     "ruff>=0.6",
     "tbump>=6.11",
-    "xmlschema>=4.3.2",
 ]
 
 [build-system]

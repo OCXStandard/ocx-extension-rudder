@@ -36,6 +36,22 @@ make test                  # run the tests
 make bump VERSION=x.y.z    # bump version (tbump), regenerate bindings, commit and tag
 ```
 
+## Model conversion and validation
+Rudder models written for schema 1.x can be converted to 2.0.0 and validated against the schema with the
+``ocx-rudder`` command line tool (installed by ``uv sync``):
+
+```shell
+uv run ocx-rudder convert MODEL.3docx [-o OUT.3docx] [--validate]  # writes MODEL_v200.3docx
+uv run ocx-rudder validate MODEL_v200.3docx [--schema XSD]          # writes MODEL_v200.validation.json
+uv run ocx-rudder --help
+```
+
+``validate`` exits with 0 = valid, 1 = validation errors, 2 = cannot validate. The remote OCX schema imports are
+cached in the system temp folder (``ocx-rudder-schemas``).
+
+The converter adds default values (``Density``, rule-minimum ``UltimateStress``) where OCX 3.x requires data that the
+1.x model lacks, and marks them with an XML comment in the converted model.
+
 
 ## OCX Public License
 The OCX standard is governed by the 3Docx.org (https://3Docx.org) Consortium Members and published under the

@@ -33,7 +33,7 @@
 			<xs:element ref="ocxRU:SemiSpadeRudder"/>
 			<xs:element ref="ocxRU:GeneralRudderData"/>
 			<xs:element ref="ocxRU:RudderMaterials"/>
-			<xs:element ref="ocx:DesignView"/>
+			<xs:element ref="ocxRU:RudderView"/>
 			<xs:element ref="unitsml:UnitsML"/>
 		</xs:choice>
 		<xs:attribute name="schemaVersion" type="xs:string" use="required" fixed="2.0.0">
@@ -383,12 +383,26 @@
 			<xs:documentation>The Charpy V test data for a material.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
+	<xs:complexType name="RudderMaterial_T" abstract="true">
+		<xs:annotation>
+			<xs:documentation>Base type of rudder forged and cast steels. Their grades are not covered by ocx:grade (hull structural steels).</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:MetallicMaterial_T">
+				<xs:sequence>
+					<xs:element ref="ocx:YieldStress"/>
+					<xs:element ref="ocx:UltimateStress"/>
+				</xs:sequence>
+				<xs:attribute ref="ocxRU:grade" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
 	<xs:complexType name="ForgedMaterial_T">
 		<xs:annotation>
 			<xs:documentation>Type definition of the forged material data</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:Steel_T"/>
+			<xs:extension base="ocxRU:RudderMaterial_T"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="ForgedMaterial" type="ocxRU:ForgedMaterial_T">
@@ -398,20 +412,64 @@
 	</xs:element>
 	<xs:complexType name="CastedMaterial_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the Charpy V test data.</xs:documentation>
+			<xs:documentation>Type definition of the cast material data.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
-			<xs:extension base="ocx:Steel_T"/>
+			<xs:extension base="ocxRU:RudderMaterial_T"/>
 		</xs:complexContent>
 	</xs:complexType>
 	<xs:element name="CastedMaterial" type="ocxRU:CastedMaterial_T">
 		<xs:annotation>
-			<xs:documentation>The Charpy V test data for a casted part.</xs:documentation>
+			<xs:documentation>Cast material data.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<!-- ========================================================================================  -->
+	<!-- RUDDER VIEW -->
+	<!-- ========================================================================================  -->
+	<xs:element name="RudderView" type="ocxRU:RudderView_T">
+		<xs:annotation>
+			<xs:documentation>A view grouping the rudder parts. Replaces ocx:DesignView, which requires a vessel reference since OCX 3.0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="RudderView_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of the rudder view.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:DescriptionBase_T">
+				<xs:sequence>
+					<xs:element ref="ocxRU:RudderRef"/>
+					<xs:choice>
+						<xs:element ref="ocx:OccurrenceGroup" maxOccurs="unbounded"/>
+						<xs:element ref="ocx:Occurrence" maxOccurs="unbounded"/>
+					</xs:choice>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="RudderRef" type="ocxRU:RudderRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the rudder which is the root of the rudder view.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="RudderRef_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of the rudder reference.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:ReferenceBase_T">
+				<xs:attribute ref="ocx:GUIDRef" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<!-- ========================================================================================  -->
 	<!-- ATTRIBUTES -->
 	<!-- ========================================================================================  -->
+	<xs:attribute name="grade" type="xs:string">
+		<xs:annotation>
+			<xs:documentation>The material grade of a rudder forged or cast steel, e.g. C48.</xs:documentation>
+		</xs:annotation>
+	</xs:attribute>
 	<xs:attribute name="rudderProfileType">
 		<xs:annotation>
 			<xs:documentation>The rudder profile types.</xs:documentation>
@@ -463,6 +521,15 @@
 				<xs:enumeration value="Horizontal Plate"/>
 				<xs:enumeration value="Sub Plate"/>
 				<xs:enumeration value="Hole"/>
+				<xs:enumeration value="Plate"/>
+				<xs:enumeration value="Bottom Casting"/>
+				<xs:enumeration value="Rudder Stock"/>
+				<xs:enumeration value="Nut"/>
+				<xs:enumeration value="Pintle"/>
+				<xs:enumeration value="Pintle Liner"/>
+				<xs:enumeration value="Pintle Bush"/>
+				<xs:enumeration value="Stock Liner"/>
+				<xs:enumeration value="Stock Bush"/>
 			</xs:restriction>
 		</xs:simpleType>
 	</xs:attribute>
