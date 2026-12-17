@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ocxRU:RudderDocument schemaVersion="2.0.0"
+    xmlns:ocxRU="https://3docx.org/fileadmin/ocx_schema/extension/rudder/V200/OCX_ext_rudder.xsd"
+    xmlns:ocx="https://3docx.org/fileadmin//ocx_schema//V320//OCX_Schema.xsd"
+    xmlns:unitsml="urn:oasis:names:tc:unitsml:schema:xsd:UnitsMLSchema_lite-0.9.18">
+  <ocx:Header time_stamp="2026-12-17T08:00:00" name="Semi-spade rudder, minimal" author="OCX Consortium"
+              originating_system="Hand-written" organization="OCX Consortium" application_version="2.0.0"/>
+  <ocxRU:SemiSpadeRudder id="ID1" name="Rudder R1" ocx:GUIDRef="0F8A6C1E-1B2C-4D3E-8F90-A1B2C3D4E5F6">
+    <ocxRU:RudderCoordinateSystem id="ID2">
+      <ocx:XRefPlanes>
+        <ocx:RefPlane id="ID3" name="X0" displayGrid="true" ocx:GUIDRef="11111111-2222-3333-4444-555555555555">
+          <ocx:ReferenceLocation numericvalue="0.0" unit="uM"/>
+        </ocx:RefPlane>
+      </ocx:XRefPlanes>
+      <ocx:ZRefPlanes>
+        <ocx:RefPlane id="ID4" name="Z0" displayGrid="true" ocx:GUIDRef="11111111-2222-3333-4444-555555555556">
+          <ocx:ReferenceLocation numericvalue="0.0" unit="uM"/>
+        </ocx:RefPlane>
+      </ocx:ZRefPlanes>
+    </ocxRU:RudderCoordinateSystem>
+    <ocxRU:RudderOutline>
+      <ocx:PolyLine3D id="ID5" isClosed="true">
+        <ocx:CurveLength numericvalue="27.4" unit="uM"/>
+        <ocx:Point3D coordinates="-1.2 0.0 0.0" unit="uM"/>
+        <ocx:Point3D coordinates="4.0 0.0 0.0" unit="uM"/>
+        <ocx:Point3D coordinates="4.0 0.0 7.85" unit="uM"/>
+        <ocx:Point3D coordinates="-1.2 0.0 7.85" unit="uM"/>
+      </ocx:PolyLine3D>
+      <ocxRU:RuleCornerIndices>0 1 2 3</ocxRU:RuleCornerIndices>
+    </ocxRU:RudderOutline>
+    <ocxRU:RudderHorn id="ID6" name="Rudder horn" ocx:GUIDRef="12121212-2222-3333-4444-555555555555">
+      <ocxRU:HornOutline>
+        <ocx:PolyLine3D id="ID7" isClosed="true">
+          <ocx:CurveLength numericvalue="10.2" unit="uM"/>
+          <ocx:Point3D coordinates="-1.2 0.0 4.55" unit="uM"/>
+          <ocx:Point3D coordinates="0.6 0.0 4.55" unit="uM"/>
+          <ocx:Point3D coordinates="0.6 0.0 7.85" unit="uM"/>
+          <ocx:Point3D coordinates="-1.2 0.0 7.85" unit="uM"/>
+        </ocx:PolyLine3D>
+      </ocxRU:HornOutline>
+      <ocxRU:HornHeight numericvalue="3.3" unit="uM"/>
+      <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+    </ocxRU:RudderHorn>
+    <ocxRU:BladePlating>
+      <ocxRU:SmallestUnsupportedWidth numericvalue="0.6" unit="uM"/>
+      <ocxRU:GreatestUnsupportedWidth numericvalue="0.9" unit="uM"/>
+    </ocxRU:BladePlating>
+    <ocxRU:ConeCoupling coupling="Keyed">
+      <ocxRU:StockRef localRef="ID12" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"/>
+      <ocxRU:HubRef localRef="ID11" ocx:GUIDRef="33333333-2222-3333-4444-555555555555"/>
+      <ocxRU:LargestDiameter numericvalue="0.62" unit="uM"/>
+      <ocxRU:MeanDiameter numericvalue="0.58" unit="uM"/>
+      <ocxRU:SmallestDiameter numericvalue="0.54" unit="uM"/>
+      <ocxRU:CouplingLength numericvalue="0.9" unit="uM"/>
+      <ocxRU:ConeLength numericvalue="0.8" unit="uM"/>
+      <ocxRU:GudgeonOuterDiameter numericvalue="0.95" unit="uM"/>
+      <ocxRU:KeyMaterialRef localRef="ID52" ocx:refType="ocx:Material"/>
+    </ocxRU:ConeCoupling>
+    <ocxRU:PintleCoupling>
+      <ocxRU:PintleRef localRef="ID15" ocx:GUIDRef="77777777-2222-3333-4444-555555555555"/>
+      <ocxRU:HubRef localRef="ID17" ocx:GUIDRef="99999999-2222-3333-4444-555555555555"/>
+      <ocxRU:LargestDiameter numericvalue="0.40" unit="uM"/>
+      <ocxRU:MeanDiameter numericvalue="0.37" unit="uM"/>
+      <ocxRU:SmallestDiameter numericvalue="0.34" unit="uM"/>
+      <ocxRU:CouplingLength numericvalue="0.6" unit="uM"/>
+      <ocxRU:GudgeonOuterDiameter numericvalue="0.65" unit="uM"/>
+    </ocxRU:PintleCoupling>
+    <ocxRU:RudderBearing bearingPosition="Upper">
+      <ocxRU:JournalRef localRef="ID12" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"/>
+      <ocxRU:Bush id="ID20" ocx:GUIDRef="66666666-2222-3333-4444-555555555551"
+                  ocxRU:rudderFunction="Stock Bush" ocx:tightness="NonTight">
+        <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+        <ocxRU:OuterDiameter numericvalue="0.70" unit="uM"/>
+        <ocxRU:InnerDiameter numericvalue="0.62" unit="uM"/>
+        <ocxRU:Length numericvalue="0.8" unit="uM"/>
+        <ocx:Thickness numericvalue="0.04" unit="uM"/>
+        <ocxRU:BushAllowableSurfacePressure numericvalue="5500000" unit="uPascal"/>
+      </ocxRU:Bush>
+    </ocxRU:RudderBearing>
+    <ocxRU:RudderBearing bearingPosition="Neck">
+      <ocxRU:JournalRef localRef="ID12" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"/>
+      <ocxRU:Bush id="ID21" ocx:GUIDRef="66666666-2222-3333-4444-555555555552"
+                  ocxRU:rudderFunction="Stock Bush" ocx:tightness="NonTight">
+        <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+        <ocxRU:OuterDiameter numericvalue="0.72" unit="uM"/>
+        <ocxRU:InnerDiameter numericvalue="0.64" unit="uM"/>
+        <ocxRU:Length numericvalue="0.9" unit="uM"/>
+        <ocx:Thickness numericvalue="0.04" unit="uM"/>
+        <ocxRU:BushAllowableSurfacePressure numericvalue="5500000" unit="uPascal"/>
+      </ocxRU:Bush>
+    </ocxRU:RudderBearing>
+    <ocxRU:RudderBearing bearingPosition="HornPintle">
+      <ocxRU:JournalRef localRef="ID15" ocx:GUIDRef="77777777-2222-3333-4444-555555555555"/>
+      <ocxRU:Bush id="ID22" ocx:GUIDRef="66666666-2222-3333-4444-555555555553"
+                  ocxRU:rudderFunction="Pintle Bush" ocx:tightness="NonTight">
+        <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+        <ocxRU:OuterDiameter numericvalue="0.46" unit="uM"/>
+        <ocxRU:InnerDiameter numericvalue="0.40" unit="uM"/>
+        <ocxRU:Length numericvalue="0.5" unit="uM"/>
+        <ocx:Thickness numericvalue="0.03" unit="uM"/>
+        <ocxRU:BushAllowableSurfacePressure numericvalue="5500000" unit="uPascal"/>
+      </ocxRU:Bush>
+    </ocxRU:RudderBearing>
+    <ocxRU:SolidPartConnection position="Stock">
+      <ocxRU:HousingRef localRef="ID11" ocx:GUIDRef="33333333-2222-3333-4444-555555555555"/>
+      <ocxRU:PlateRef localRef="ID18" ocx:GUIDRef="22222222-2222-3333-4444-555555555556"/>
+      <ocxRU:SolidPartHeight numericvalue="7.85" unit="uM"/>
+      <ocxRU:JournalDiameter numericvalue="0.62" unit="uM"/>
+      <ocxRU:HorizontalWebSpacing numericvalue="0.6" unit="uM"/>
+    </ocxRU:SolidPartConnection>
+    <ocxRU:RudderStock id="ID12" name="Stock" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"
+                       ocxRU:rudderFunction="Rudder Stock" ocx:tightness="NonTight">
+      <ocx:MaterialRef localRef="ID52" ocx:refType="ocx:Material"/>
+    </ocxRU:RudderStock>
+    <ocxRU:RudderPlate id="ID10" name="Side plate SB" ocx:GUIDRef="22222222-2222-3333-4444-555555555555"
+                       ocxRU:rudderFunction="Outer Plate" ocx:tightness="WaterTight">
+      <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+      <ocx:Thickness numericvalue="0.025" unit="uM"/>
+    </ocxRU:RudderPlate>
+    <ocxRU:RudderPlate id="ID18" name="Plate to stock housing" ocx:GUIDRef="22222222-2222-3333-4444-555555555556"
+                       ocxRU:rudderFunction="Plate to Solid" ocx:tightness="WaterTight">
+      <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+      <ocx:Thickness numericvalue="0.026" unit="uM"/>
+    </ocxRU:RudderPlate>
+    <ocxRU:CastedPart id="ID11" name="Upper casting" ocx:GUIDRef="33333333-2222-3333-4444-555555555555"
+                      ocxRU:rudderFunction="Upper Casting" ocx:tightness="WaterTight">
+      <ocx:MaterialRef localRef="ID51" ocx:refType="ocx:Material"/>
+    </ocxRU:CastedPart>
+    <ocxRU:CastedPart id="ID17" name="Lower casting" ocx:GUIDRef="99999999-2222-3333-4444-555555555555"
+                      ocxRU:rudderFunction="Lower Casting" ocx:tightness="WaterTight">
+      <ocx:MaterialRef localRef="ID51" ocx:refType="ocx:Material"/>
+    </ocxRU:CastedPart>
+    <ocxRU:Pintle id="ID15" ocx:GUIDRef="77777777-2222-3333-4444-555555555555"
+                  ocxRU:rudderFunction="Pintle" ocx:tightness="NonTight">
+      <ocx:MaterialRef localRef="ID52" ocx:refType="ocx:Material"/>
+    </ocxRU:Pintle>
+  </ocxRU:SemiSpadeRudder>
+  <ocxRU:GeneralRudderData ocxRU:rudderArrangement="Normal" ocxRU:rudderProfileType="NACA/Göttingen">
+    <ocxRU:MaxServiceSpeedAhead numericvalue="15.0" unit="uKnot"/>
+    <ocxRU:IceClass ocxRU:iceNotation="NONE"/>
+    <ocxRU:RudderDimensions>
+      <ocxRU:NeckBearingHeightHn numericvalue="8.35" unit="uM"/>
+      <ocxRU:UpperBearingHeightHu numericvalue="12.043" unit="uM"/>
+      <ocxRU:UpperCouplingHeightHc numericvalue="7.85" unit="uM"/>
+      <ocxRU:HornPintleHeightHh numericvalue="4.55" unit="uM"/>
+    </ocxRU:RudderDimensions>
+  </ocxRU:GeneralRudderData>
+  <ocxRU:RudderMaterials id="ID49">
+    <ocx:Steel id="ID50" name="Hull steel B" ocx:grade="B">
+      <ocx:Density numericvalue="7850.0" unit="uKG_per_M3"/>
+      <ocx:YoungsModulus numericvalue="2.06e11" unit="uPascal"/>
+      <ocx:PoissonRatio numericvalue="0.3" unit="uNoUnit"/>
+      <ocx:YieldStress numericvalue="2.35e8" unit="uPascal"/>
+      <ocx:UltimateStress numericvalue="4.0e8" unit="uPascal"/>
+    </ocx:Steel>
+    <ocxRU:CastedMaterial id="ID51" name="Steel casting NV C480UW" ocxRU:grade="C48">
+      <ocx:Density numericvalue="7850.0" unit="uKG_per_M3"/>
+      <ocx:YoungsModulus numericvalue="2.06e11" unit="uPascal"/>
+      <ocx:PoissonRatio numericvalue="0.3" unit="uNoUnit"/>
+      <ocx:YieldStress numericvalue="2.35e8" unit="uPascal"/>
+      <ocx:UltimateStress numericvalue="4.8e8" unit="uPascal"/>
+    </ocxRU:CastedMaterial>
+    <ocxRU:ForgedMaterial id="ID52" name="Forged C48" ocxRU:grade="C48">
+      <ocx:Density numericvalue="7850.0" unit="uKG_per_M3"/>
+      <ocx:YoungsModulus numericvalue="2.06e11" unit="uPascal"/>
+      <ocx:PoissonRatio numericvalue="0.3" unit="uNoUnit"/>
+      <ocx:YieldStress numericvalue="2.45e8" unit="uPascal"/>
+      <ocx:UltimateStress numericvalue="4.8e8" unit="uPascal"/>
+    </ocxRU:ForgedMaterial>
+  </ocxRU:RudderMaterials>
+  <unitsml:UnitsML>
+    <unitsml:UnitSet>
+      <unitsml:Unit xml:id="uM"><unitsml:UnitName xml:lang="en-us">meter</unitsml:UnitName><unitsml:UnitSymbol type="m"/></unitsml:Unit>
+      <unitsml:Unit xml:id="uKnot"><unitsml:UnitName xml:lang="en-us">knot</unitsml:UnitName><unitsml:UnitSymbol type="kn"/></unitsml:Unit>
+      <unitsml:Unit xml:id="uPascal"><unitsml:UnitName xml:lang="en-us">pascal</unitsml:UnitName><unitsml:UnitSymbol type="Pa"/></unitsml:Unit>
+      <unitsml:Unit xml:id="uKG_per_M3"><unitsml:UnitName xml:lang="en-us">kilogram per cubic meter</unitsml:UnitName><unitsml:UnitSymbol type="kg/m3"/></unitsml:Unit>
+      <unitsml:Unit xml:id="uNoUnit"><unitsml:UnitName xml:lang="en-us">dimensionless</unitsml:UnitName><unitsml:UnitSymbol type="-"/></unitsml:Unit>
+    </unitsml:UnitSet>
+  </unitsml:UnitsML>
+</ocxRU:RudderDocument>
