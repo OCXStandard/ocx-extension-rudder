@@ -54,22 +54,39 @@
 				<xs:extension base="ocxRU:SemiSpadeRudder_T"/>
 			</xs:complexContent>
 		</xs:complexType>
+		<xs:unique name="UniqueBearingPosition">
+			<xs:selector xpath="ocxRU:RudderBearing"/>
+			<xs:field xpath="@bearingPosition"/>
+		</xs:unique>
+		<xs:unique name="UniqueSolidPartPosition">
+			<xs:selector xpath="ocxRU:SolidPartConnection"/>
+			<xs:field xpath="@position"/>
+		</xs:unique>
 	</xs:element>
 	<xs:complexType name="SemiSpadeRudder_T">
 		<xs:annotation>
-			<xs:documentation>Type definition of the semi-spade rudder.</xs:documentation>
+			<xs:documentation>Type definition of the semi-spade rudder. The functional elements (outline, horn, blade plating, couplings, bearings, solid part connections) carry the design data for the rule calculation and reference the physical parts.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="ocx:EntityBase_T">
-				<xs:choice maxOccurs="unbounded">
+				<xs:sequence>
 					<xs:element ref="ocxRU:RudderCoordinateSystem"/>
-					<xs:element ref="ocxRU:RudderPlate" maxOccurs="unbounded"/>
-					<xs:element ref="ocxRU:CastedPart" maxOccurs="unbounded"/>
+					<xs:element ref="ocxRU:RudderOutline"/>
+					<xs:element ref="ocxRU:RudderHorn"/>
+					<xs:element ref="ocxRU:BladePlating"/>
+					<xs:element ref="ocxRU:ConeCoupling"/>
+					<xs:element ref="ocxRU:PintleCoupling"/>
+					<xs:element ref="ocxRU:RudderBearing" minOccurs="3" maxOccurs="3"/>
+					<xs:element ref="ocxRU:SolidPartConnection" maxOccurs="2"/>
 					<xs:element ref="ocxRU:RudderStock"/>
-					<xs:element ref="ocxRU:Pintle" maxOccurs="unbounded"/>
-					<xs:element ref="ocxRU:Liner" maxOccurs="unbounded"/>
-					<xs:element ref="ocxRU:Nut" maxOccurs="unbounded"/>
-				</xs:choice>
+					<xs:choice minOccurs="0" maxOccurs="unbounded">
+						<xs:element ref="ocxRU:RudderPlate"/>
+						<xs:element ref="ocxRU:CastedPart"/>
+						<xs:element ref="ocxRU:Pintle"/>
+						<xs:element ref="ocxRU:Liner"/>
+						<xs:element ref="ocxRU:Nut"/>
+					</xs:choice>
+				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
@@ -105,7 +122,7 @@
 		<xs:complexContent>
 			<xs:extension base="ocxRU:RudderPart_T">
 				<xs:sequence>
-					<xs:element ref="ocxRU:BearingThickness">
+					<xs:element ref="ocxRU:BearingThickness" minOccurs="0">
 						<xs:annotation>
 							<xs:documentation>The pintle bearing thickness.</xs:documentation>
 						</xs:annotation>
@@ -160,9 +177,12 @@
 		<xs:complexContent>
 			<xs:extension base="ocxRU:RudderPart_T">
 				<xs:sequence>
-					<xs:element ref="ocxRU:Liner"/>
-					<xs:element ref="ocxRU:Bush"/>
-					<xs:element ref="ocxRU:BearingThickness">
+					<xs:element ref="ocx:Diameter" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The actual rudder stock diameter, dta.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element ref="ocxRU:BearingThickness" minOccurs="0">
 						<xs:annotation>
 							<xs:documentation>The neck  bearing thickness of the rudder stock.</xs:documentation>
 						</xs:annotation>
@@ -184,6 +204,8 @@
 			<xs:extension base="ocxRU:RudderPart_T">
 				<xs:sequence>
 					<xs:element ref="ocx:Thickness"/>
+					<xs:element ref="ocxRU:SmallestUnsupportedWidth" minOccurs="0"/>
+					<xs:element ref="ocxRU:GreatestUnsupportedWidth" minOccurs="0"/>
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
@@ -229,6 +251,310 @@
 			</xs:extension>
 		</xs:complexContent>
 	</xs:complexType>
+	<!-- ========================================================================================  -->
+	<!-- RULE CALCULATION DATA (functional elements referencing the rudder parts) -->
+	<!-- ========================================================================================  -->
+	<xs:complexType name="PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of a reference to a rudder part in the same document.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:ReferenceBase_T">
+				<xs:attribute ref="ocx:GUIDRef" use="required"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="StockRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the RudderStock.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="PintleRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the horn Pintle.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="HubRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the CastedPart forming the hub (gudgeon) of a coupling.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="HousingRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the CastedPart forming the stock or pintle housing (solid part).</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="JournalRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the part running in the bearing: the RudderStock (upper and neck bearing) or the Pintle (horn pintle bearing).</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="PlateRef" type="ocxRU:PartRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the RudderPlate in way of the solid part.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="KeyMaterialRef" type="ocx:MaterialRef_T">
+		<xs:annotation>
+			<xs:documentation>Reference to the material of the coupling key. Required when the coupling is keyed.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="RudderOutline">
+		<xs:annotation>
+			<xs:documentation>The closed rudder outline in the rudder plane (Y = 0 in the rudder coordinate system) with the four corner points according to the rules.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocx:PolyLine3D"/>
+				<xs:element ref="ocxRU:RuleCornerIndices"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="RuleCornerIndices">
+		<xs:annotation>
+			<xs:documentation>The 0-based indices of the four outline points that are corners according to the rules.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleType>
+			<xs:restriction>
+				<xs:simpleType>
+					<xs:list itemType="xs:nonNegativeInteger"/>
+				</xs:simpleType>
+				<xs:length value="4"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="RudderHorn" type="ocxRU:RudderHorn_T">
+		<xs:annotation>
+			<xs:documentation>The rudder horn of a semi-spade rudder.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="RudderHorn_T">
+		<xs:annotation>
+			<xs:documentation>Type definition of the rudder horn.</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ocx:EntityBase_T">
+				<xs:sequence>
+					<xs:element ref="ocxRU:HornOutline"/>
+					<xs:element ref="ocxRU:HornHeight"/>
+					<xs:element ref="ocxRU:LambdaHeight" minOccurs="0"/>
+					<xs:element ref="ocx:MaterialRef"/>
+					<xs:element ref="ocx:ExternalGeometryRef" minOccurs="0"/>
+				</xs:sequence>
+				<xs:attribute name="twoConjugateSupport" type="xs:boolean" default="false">
+					<xs:annotation>
+						<xs:documentation>True for a semi-spade rudder with 2-conjugate elastic support. LambdaHeight is then required.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+				<xs:attribute name="oneSidedButtWeld" type="xs:boolean" default="false">
+					<xs:annotation>
+						<xs:documentation>True if the horn has one side welded butt joints where the weld root is not accessible after welding.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:element name="HornOutline">
+		<xs:annotation>
+			<xs:documentation>The closed horn outline in the rudder plane (Y = 0 in the rudder coordinate system).</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocx:PolyLine3D"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="HornHeight" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>Height of the rudder horn, d.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="LambdaHeight" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>Height lambda of a 2-conjugate elastically supported semi-spade rudder.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="BladePlating">
+		<xs:annotation>
+			<xs:documentation>The governing unsupported plate field of the rudder blade plating.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocxRU:SmallestUnsupportedWidth"/>
+				<xs:element ref="ocxRU:GreatestUnsupportedWidth"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SmallestUnsupportedWidth" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The smaller unsupported width of a plate field, s.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="GreatestUnsupportedWidth" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The larger unsupported width of a plate field, b.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ConeCoupling">
+		<xs:annotation>
+			<xs:documentation>The cone coupling of the rudder stock to the rudder.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocxRU:StockRef"/>
+				<xs:element ref="ocxRU:HubRef"/>
+				<xs:element ref="ocxRU:LargestDiameter"/>
+				<xs:element ref="ocxRU:MeanDiameter"/>
+				<xs:element ref="ocxRU:SmallestDiameter"/>
+				<xs:element ref="ocxRU:CouplingLength"/>
+				<xs:element ref="ocxRU:ConeLength"/>
+				<xs:element ref="ocxRU:GudgeonOuterDiameter"/>
+				<xs:element ref="ocxRU:KeyMaterialRef" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="coupling" use="required">
+				<xs:annotation>
+					<xs:documentation>The cone coupling type. KeyMaterialRef is required for a keyed coupling.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Keyed"/>
+						<xs:enumeration value="SpecialArrangement"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PintleCoupling">
+		<xs:annotation>
+			<xs:documentation>The cone coupling of the horn pintle.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocxRU:PintleRef"/>
+				<xs:element ref="ocxRU:HubRef"/>
+				<xs:element ref="ocxRU:LargestDiameter"/>
+				<xs:element ref="ocxRU:MeanDiameter"/>
+				<xs:element ref="ocxRU:SmallestDiameter"/>
+				<xs:element ref="ocxRU:CouplingLength"/>
+				<xs:element ref="ocxRU:GudgeonOuterDiameter"/>
+				<xs:element ref="ocxRU:BearingToConeLength" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="oilInjection" type="xs:boolean" default="false">
+				<xs:annotation>
+					<xs:documentation>True if the pintle is mounted with oil injection and hydraulic nut. BearingToConeLength is then required.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="LargestDiameter" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The largest cone diameter, d0.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="MeanDiameter" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The cone diameter at half the coupling length, dm.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="SmallestDiameter" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The smallest cone diameter, du.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="CouplingLength" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The length of the coupling, l.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="ConeLength" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The length of the cone, lc.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="GudgeonOuterDiameter" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The mean outer diameter of the gudgeon, da.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="BearingToConeLength" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The length between the middle of the pintle bearing and the top of the contact surface between cone coupling and pintle, la.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="RudderBearing">
+		<xs:annotation>
+			<xs:documentation>A rudder bearing: the journal (stock or pintle) running in a bush.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocxRU:JournalRef"/>
+				<xs:element ref="ocxRU:Bush"/>
+			</xs:sequence>
+			<xs:attribute name="bearingPosition" use="required">
+				<xs:annotation>
+					<xs:documentation>The bearing position. Upper and Neck bearings reference the RudderStock, the HornPintle bearing references the Pintle.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Upper"/>
+						<xs:enumeration value="Neck"/>
+						<xs:enumeration value="HornPintle"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SolidPartConnection">
+		<xs:annotation>
+			<xs:documentation>The connection of the rudder blade plating with a solid part (stock or pintle housing).</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ocxRU:HousingRef"/>
+				<xs:element ref="ocxRU:PlateRef"/>
+				<xs:element ref="ocxRU:SolidPartHeight"/>
+				<xs:element ref="ocxRU:JournalDiameter"/>
+				<xs:element ref="ocxRU:HorizontalWebSpacing"/>
+				<xs:element ref="ocxRU:VerticalWebSpacing" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="position" use="required">
+				<xs:annotation>
+					<xs:documentation>The solid part. The Stock connection is required, the Pintle connection is optional.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Stock"/>
+						<xs:enumeration value="Pintle"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="hasOpening" type="xs:boolean" default="false">
+				<xs:annotation>
+					<xs:documentation>True if the plating has an opening not closed with a full penetration welded plate.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SolidPartHeight" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The distance from the bottom of the rudder to the top of the solid part, HE.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="JournalDiameter" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The rudder stock diameter dc (stock part) or the horn pintle diameter dp (pintle part).</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="HorizontalWebSpacing" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The spacing between the horizontal webs, SH.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="VerticalWebSpacing" type="ocx:Quantity_T">
+		<xs:annotation>
+			<xs:documentation>The spacing between the vertical webs, SV.</xs:documentation>
+		</xs:annotation>
+	</xs:element>
 	<!-- ========================================================================================  -->
 	<!-- GENERAL RUDDER DATA-->
 	<!-- ========================================================================================  -->
@@ -311,9 +637,9 @@
 			<xs:documentation>The bearing thickness of the parent element (pintle, stock).</xs:documentation>
 		</xs:annotation>
 	</xs:element>
-	<xs:element name="BushAllowableSurfacePressure">
+	<xs:element name="BushAllowableSurfacePressure" type="ocx:Quantity_T">
 		<xs:annotation>
-			<xs:documentation>The allowable surface pressure of the bush in Pa.</xs:documentation>
+			<xs:documentation>The allowable surface pressure of the bush, pa.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	<xs:element name="RudderDimensions">
@@ -484,6 +810,7 @@
 				<xs:enumeration value="Nozzle rudder"/>
 				<xs:enumeration value="Rudder with flap"/>
 				<xs:enumeration value="Single plate"/>
+				<xs:enumeration value="Profile with fish tail"/>
 			</xs:restriction>
 		</xs:simpleType>
 	</xs:attribute>
