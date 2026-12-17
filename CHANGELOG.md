@@ -10,12 +10,25 @@
  - ``ocxRU:RudderView`` (with ``ocxRU:RudderRef``) replaces ``ocx:DesignView``, which requires a vessel reference since OCX 3.0.
  - ``RudderCoordinateSystem_T`` uses ``ocx:XRefPlanes``/``YRefPlanes``/``ZRefPlanes`` (``ocx:XGrid``/``YGrid``/``ZGrid`` were removed in OCX 3.x).
  - ``Liner`` and ``Bush`` use the new ``ocxRU:Length`` element (``ocx:Length`` was removed in OCX 3.x).
+ - ``SemiSpadeRudder_T`` is a sequence instead of an unbounded choice and requires the new rule calculation data:
+   ``RudderOutline``, ``RudderHorn``, ``BladePlating``, ``ConeCoupling``, ``PintleCoupling``, three ``RudderBearing``s
+   (``Upper``, ``Neck``, ``HornPintle``) and one or two ``SolidPartConnection``s (``Stock``, optional ``Pintle``).
+ - ``RudderStock_T`` no longer contains ``Liner``, ``Bush`` and a required ``BearingThickness``; bushes are given in
+   ``RudderBearing``, liners as ``Liner`` parts. ``Pintle_T/BearingThickness`` is optional.
+ - ``BushAllowableSurfacePressure`` is an ``ocx:Quantity_T`` (it had no type).
 ### Added
  - ``rudderFunction`` values: Plate, Bottom Casting, Rudder Stock, Nut, Pintle, Pintle Liner, Pintle Bush, Stock Liner,
    Stock Bush.
  - ``ocx-rudder`` Typer CLI: ``convert`` (rudder 1.x models to 2.0.0, optionally ``--validate``) and ``validate``
    (XSD validation with a JSON report).
  - Test that compiles the schema (XSD 1.0 and 1.1) against the imported OCX schema, and CLI tests.
+ - Rule calculation data for the Nauticus Hull rudder plugin (semi-spade): rudder and horn outlines
+   (``ocx:PolyLine3D`` with ``RuleCornerIndices``), horn height, material and support conditions, governing plate field
+   widths (also optional per ``RudderPlate``), cone and horn pintle coupling dimensions, bearing bushes, connections
+   with solid parts, and references to the hub, housing, journal and plate parts (``PartRef_T``). Design loads,
+   calculation overrides and ship data are not part of the schema.
+ - ``RudderStock/ocx:Diameter`` (actual stock diameter) and the ``rudderProfileType`` value ``Profile with fish tail``.
+ - Minimal semi-spade model ``tests/data/semispade_minimal.3docx`` and validation tests for it.
 ### Fixed
  - ``ocxRU:ForgedMaterial`` now uses ``ForgedMaterial_T`` instead of ``CastedMaterial_T``.
  - Align version strings, schema namespace (``V120``) and ``schemaVersion`` with the 1.2.0 release.
