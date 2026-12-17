@@ -29,8 +29,8 @@ Rows already covered by schema 2.0.0 and unchanged: #1–5, #9–12, #17, #19, #
 ## Versioning
 
 Schema 2.0.0 has never been published, so it is changed **in place** and the version stays 2.0.0. Backward-incompatible
-changes to 2.0.0 are allowed. Every change is recorded with a `SchemaChange` annotation in the XSD and in
-`CHANGELOG.md`.
+changes to 2.0.0 are allowed. Every change is recorded in `CHANGELOG.md`. Neither this schema nor the OCX schema uses
+`SchemaChange` annotations, so none are added.
 
 ## Approach: functional layer referencing parts
 
@@ -49,8 +49,11 @@ Two alternatives were rejected:
 ## Conventions
 
 - Every new numeric value is an `ocx:Quantity_T` (value plus unit), like the existing `RudderDimensions`.
-- Every new part reference follows the existing `RudderRef_T` pattern. It extends `ocx:ReferenceBase_T`, with a
-  required `localRef` (`xs:IDREF`, so the XSD checks integrity) and a required `ocx:GUIDRef`.
+- Every new part reference has the type `ocxRU:PartRef_T`, which follows the existing `RudderRef_T` pattern. It
+  extends `ocx:ReferenceBase_T`, with a required `localRef` (`xs:IDREF`, so the XSD checks integrity) and a required
+  `ocx:GUIDRef`.
+- New attributes (`bearingPosition`, `position`, `coupling`, `oilInjection`, `hasOpening`, `twoConjugateSupport`,
+  `oneSidedButtWeld`) are local and therefore **unqualified**, like the existing `NDT` and `heatTreatment`.
 - Coordinates are in the rudder coordinate system (`RudderCoordinateSystem`): X = 0 at the stock centre and Z = 0 at
   the rudder base. Outline points lie in the plane Y = 0.
 - New functional elements are **required** (`minOccurs="1"`) unless stated otherwise.
@@ -208,9 +211,10 @@ constraint.
 - Regenerate the xsdata bindings with `make generate`.
 - `ocx-rudder convert` (1.x → 2.0.0) stays unchanged. Its output will no longer validate, because the new required
   data cannot be derived from 1.x models. The README will say that the authoring tool, or a person editing the file,
-  must add this data.
-- Add a hand-built example, `example-models/SemiSpade_minimal_v200.3docx`, that contains all the new elements. Some
-  values come from OCXTest1011.
+  must add this data. `tests/test_cli.py::test_convert_example_model_is_valid` is changed to expect an invalid result.
+- Add a hand-written minimal model, `tests/data/semispade_minimal.3docx`, that contains all the new elements. It lives
+  under `tests/` because `example-models/` is gitignored. The same XML replaces the complete example in
+  `docs/rudder_schema.md` §12.
 - Update `docs/rudder_schema.md`, `CHANGELOG.md`, and the `InSchema` and `SchemaName` columns of
   `RudderPlugin_SemiSpade_inputs_vs_3DOCX.csv`.
 
@@ -218,7 +222,7 @@ constraint.
 
 In `tests/test_schema.py`:
 
-- The minimal example validates against the schema.
+- The minimal model `tests/data/semispade_minimal.3docx` validates against the schema.
 - These negative cases fail validation: 3 instead of 4 `RuleCornerIndices`, a duplicate `bearingPosition`, and a
   dangling `HubRef/@localRef`.
 
