@@ -28,7 +28,7 @@
       </ocx:PolyLine3D>
       <ocxRU:RuleCornerIndices>0 1 2 3</ocxRU:RuleCornerIndices>
     </ocxRU:RudderOutline>
-    <ocxRU:RudderHorn id="ID6" name="Rudder horn" ocx:GUIDRef="12121212-2222-3333-4444-555555555555">
+    <ocxRU:RudderHorn id="ID6" name="Rudder horn" twoConjugateSupport="true" oneSidedButtWeld="true" ocx:GUIDRef="12121212-2222-3333-4444-555555555555">
       <ocxRU:HornOutline>
         <ocx:PolyLine3D id="ID7" isClosed="true">
           <ocx:CurveLength numericvalue="10.2" unit="uM"/>
@@ -39,6 +39,7 @@
         </ocx:PolyLine3D>
       </ocxRU:HornOutline>
       <ocxRU:HornHeight numericvalue="3.3" unit="uM"/>
+      <ocxRU:LambdaHeight numericvalue="1.1" unit="uM"/>
       <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
     </ocxRU:RudderHorn>
     <ocxRU:BladePlating>
@@ -56,7 +57,7 @@
       <ocxRU:GudgeonOuterDiameter numericvalue="0.95" unit="uM"/>
       <ocxRU:KeyMaterialRef localRef="ID52" ocx:refType="ocx:Material"/>
     </ocxRU:ConeCoupling>
-    <ocxRU:PintleCoupling>
+    <ocxRU:PintleCoupling oilInjection="true">
       <ocxRU:PintleRef localRef="ID15" ocx:GUIDRef="77777777-2222-3333-4444-555555555555"/>
       <ocxRU:HubRef localRef="ID17" ocx:GUIDRef="99999999-2222-3333-4444-555555555555"/>
       <ocxRU:LargestDiameter numericvalue="0.40" unit="uM"/>
@@ -64,6 +65,7 @@
       <ocxRU:SmallestDiameter numericvalue="0.34" unit="uM"/>
       <ocxRU:CouplingLength numericvalue="0.6" unit="uM"/>
       <ocxRU:GudgeonOuterDiameter numericvalue="0.65" unit="uM"/>
+      <ocxRU:BearingToConeLength numericvalue="0.35" unit="uM"/>
     </ocxRU:PintleCoupling>
     <ocxRU:RudderBearing bearingPosition="Upper">
       <ocxRU:JournalRef localRef="ID12" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"/>
@@ -108,19 +110,36 @@
       <ocxRU:JournalDiameter numericvalue="0.62" unit="uM"/>
       <ocxRU:HorizontalWebSpacing numericvalue="0.6" unit="uM"/>
     </ocxRU:SolidPartConnection>
+    <ocxRU:SolidPartConnection position="Pintle" hasOpening="true">
+      <ocxRU:HousingRef localRef="ID17" ocx:GUIDRef="99999999-2222-3333-4444-555555555555"/>
+      <ocxRU:PlateRef localRef="ID19" ocx:GUIDRef="22222222-2222-3333-4444-555555555557"/>
+      <ocxRU:SolidPartHeight numericvalue="4.55" unit="uM"/>
+      <ocxRU:JournalDiameter numericvalue="0.40" unit="uM"/>
+      <ocxRU:HorizontalWebSpacing numericvalue="0.6" unit="uM"/>
+      <ocxRU:VerticalWebSpacing numericvalue="0.8" unit="uM"/>
+    </ocxRU:SolidPartConnection>
     <ocxRU:RudderStock id="ID12" name="Stock" ocx:GUIDRef="44444444-2222-3333-4444-555555555555"
                        ocxRU:rudderFunction="Rudder Stock" ocx:tightness="NonTight">
       <ocx:MaterialRef localRef="ID52" ocx:refType="ocx:Material"/>
+      <ocx:Diameter numericvalue="0.62" unit="uM"/>
+      <ocxRU:BearingThickness numericvalue="0.04" unit="uM"/>
     </ocxRU:RudderStock>
     <ocxRU:RudderPlate id="ID10" name="Side plate SB" ocx:GUIDRef="22222222-2222-3333-4444-555555555555"
                        ocxRU:rudderFunction="Outer Plate" ocx:tightness="WaterTight">
       <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
       <ocx:Thickness numericvalue="0.025" unit="uM"/>
+      <ocxRU:SmallestUnsupportedWidth numericvalue="0.6" unit="uM"/>
+      <ocxRU:GreatestUnsupportedWidth numericvalue="0.9" unit="uM"/>
     </ocxRU:RudderPlate>
     <ocxRU:RudderPlate id="ID18" name="Plate to stock housing" ocx:GUIDRef="22222222-2222-3333-4444-555555555556"
                        ocxRU:rudderFunction="Plate to Solid" ocx:tightness="WaterTight">
       <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
       <ocx:Thickness numericvalue="0.026" unit="uM"/>
+    </ocxRU:RudderPlate>
+    <ocxRU:RudderPlate id="ID19" name="Plate to pintle housing" ocx:GUIDRef="22222222-2222-3333-4444-555555555557"
+                       ocxRU:rudderFunction="Plate to Solid" ocx:tightness="WaterTight">
+      <ocx:MaterialRef localRef="ID50" ocx:refType="ocx:Material"/>
+      <ocx:Thickness numericvalue="0.024" unit="uM"/>
     </ocxRU:RudderPlate>
     <ocxRU:CastedPart id="ID11" name="Upper casting" ocx:GUIDRef="33333333-2222-3333-4444-555555555555"
                       ocxRU:rudderFunction="Upper Casting" ocx:tightness="WaterTight">
