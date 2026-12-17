@@ -38,8 +38,9 @@ def test_convert_rejects_non_1x_document(tmp_path):
 
 
 @pytest.mark.skipif(not EXAMPLE.exists(), reason="example model is not committed")
-def test_convert_example_model_is_valid(tmp_path):
+def test_converted_example_model_lacks_calculation_data(tmp_path):
     output = tmp_path / "converted.3docx"
     result = runner.invoke(app, ["convert", str(EXAMPLE), "-o", str(output), "--validate"])
-    assert result.exit_code == 0, result.output
-    assert "schemaVersion 2.0.0): valid" in result.output
+    assert result.exit_code == 1, result.output
+    assert "INVALID" in result.output
+    assert "RudderOutline" in result.output
