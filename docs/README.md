@@ -2,6 +2,11 @@
 
 # The ``ocx-extension-rudder`` documentation
 
+## Developer reference
+
+[Rudder schema developer reference](rudder_schema.md): structure, elements, attributes, references and reader
+pitfalls of the rudder schema, for developers implementing a reader.
+
 ## Schema XML documentation
 
 The schema documentation is generated using [Altova XMLSpy](https://www.altova.com/xmlspy-xml-editor).

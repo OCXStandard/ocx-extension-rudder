@@ -16,3 +16,6 @@ __pycache__/
 example-models/
 *.validation.json
 docs/superpowers/
+
+nauticus_rudder_interface.md
+RudderPlugin_SemiSpade_inputs_vs_3DOCX.csv

@@ -8,6 +8,9 @@ This is the official GitHub repository for the Open Class 3D Exchange (OCX) sche
 The latest published version of the OCX schema is available from the consortium's website.
 
 ## Schema Documentation
+A developer reference for implementing a reader of rudder models is available in
+[docs/rudder_schema.md](docs/rudder_schema.md).
+
 The schema documentation is generated using XMLSpy and is not tracked in the repository, see the documentation [README.md](docs/README.md).
 
 ## Changelog
@@ -51,6 +54,10 @@ cached in the system temp folder (``ocx-rudder-schemas``).
 
 The converter adds default values (``Density``, rule-minimum ``UltimateStress``) where OCX 3.x requires data that the
 1.x model lacks, and marks them with an XML comment in the converted model.
+
+Schema 2.0.0 also requires the rule calculation data of a semi-spade rudder (outlines, horn, couplings, bearings,
+connections with solid parts). This data does not exist in 1.x models, so a converted model is reported as invalid
+until the authoring tool, or a person editing the file, adds it. See [docs/rudder_schema.md](docs/rudder_schema.md).
 
 
 ## OCX Public License
