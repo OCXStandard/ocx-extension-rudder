@@ -13,7 +13,7 @@ __pycache__/
 .ruff_cache/
 
 # Local example models and generated validation reports
-example-models/
+example-models
 *.validation.json
 docs/superpowers/
 
