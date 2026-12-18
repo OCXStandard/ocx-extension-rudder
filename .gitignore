@@ -15,3 +15,4 @@ __pycache__/
 # Local example models and generated validation reports
 example-models/
 *.validation.json
+docs/superpowers/
